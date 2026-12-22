@@ -28,7 +28,8 @@
   "scripts": {
     "sync:data": "tsx scripts/sync-data.mjs",
     "build": "rm -rf dist && tsc && chmod +x dist/stdio.js",
-    "test": "node --import tsx --test tests/*.test.ts",
+    "test": "node --import tsx --test tests/physics.test.ts tests/catalog.test.ts tests/server.test.ts",
+    "test:parity": "node --import tsx --test tests/parity.test.ts",
     "smoke": "node scripts/smoke-stdio.mjs",
     "verify:meta": "node scripts/verify-publish-meta.mjs",
     "verify": "npm run build && npm test && npm run smoke && npm run verify:meta",

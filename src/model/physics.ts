@@ -167,11 +167,11 @@ export function matchDeviceByYield(
 export function computeYieldEquivalents(yieldKt: number): YieldEquivalents {
   const safeKt = Number.isFinite(yieldKt) && yieldKt > 0 ? yieldKt : 0;
   return {
-    yieldKt: roundTo(safeKt, 4),
-    yieldMt: roundTo(safeKt / 1000, 6),
-    tonsTnt: Math.round(safeKt * 1000),
-    hiroshimaRatio: roundTo(safeKt / 15, 3),
-    energyTj: roundTo(safeKt * 4.184, 3),
+    yieldKt: roundSmart(safeKt, 4, 6),
+    yieldMt: roundSmart(safeKt / 1000, 6, 6),
+    tonsTnt: roundSmart(safeKt * 1000, 3, 6),
+    hiroshimaRatio: roundSmart(safeKt / 15, 3, 4),
+    energyTj: roundSmart(safeKt * 4.184, 3, 4),
   };
 }
 
@@ -231,7 +231,8 @@ export function formatYield(yieldKt: number): string {
     if (Number.isInteger(mt)) return `${mt} Mt`;
     return `${mt < 10 ? mt.toFixed(2) : mt.toFixed(1)} Mt`;
   }
-  if (yieldKt < 1) return `${yieldKt.toFixed(2)} kt`;
+  if (yieldKt < 0.01) return `${Number(yieldKt.toPrecision(3))} kt`;
+  if (yieldKt < 1) return `${Number(yieldKt.toFixed(3))} kt`;
   return `${Number.isInteger(yieldKt) ? yieldKt : yieldKt.toFixed(1)} kt`;
 }
 
@@ -264,7 +265,7 @@ export function buildFormattedMetric(
     out.imperial = formatRadius(roundedMeters, 'imperial');
   }
   if (includeArea) {
-    out.areaSqKm = roundTo(Math.PI * (roundedMeters / 1000) ** 2, 2);
+    out.areaSqKm = roundSmart(Math.PI * (roundedMeters / 1000) ** 2, 2, 4);
     if (unit === 'metric' || unit === 'both') {
       out.areaMetric = formatArea(roundedMeters, 'metric');
     }
@@ -278,4 +279,14 @@ export function buildFormattedMetric(
 export function roundTo(value: number, decimals: number): number {
   const factor = 10 ** decimals;
   return Math.round(value * factor) / factor;
+}
+
+export function roundSmart(
+  value: number,
+  normalDecimals = 3,
+  sigFigs = 4
+): number {
+  if (!Number.isFinite(value) || value === 0) return 0;
+  if (Math.abs(value) >= 1) return roundTo(value, normalDecimals);
+  return Number(value.toPrecision(sigFigs));
 }

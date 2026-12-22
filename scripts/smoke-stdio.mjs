@@ -34,7 +34,7 @@ async function main() {
     `Installed local process handshake took ${handshakeMs.toFixed(1)} ms (limit 500 ms)`
   );
 
-  // 1. Verify tools list
+  // 1. Verify tools list and exported compare_yields mutually exclusive item schema
   const { tools } = await client.listTools();
   const toolNames = tools.map((t) => t.name).sort();
   assert.deepEqual(toolNames, [
@@ -43,6 +43,16 @@ async function main() {
     'list_reference_locations',
     'lookup_historical_device',
   ]);
+  const compareTool = tools.find((t) => t.name === 'compare_yields');
+  const itemBranches =
+    compareTool?.inputSchema?.properties?.items?.items?.anyOf ??
+    compareTool?.inputSchema?.properties?.items?.items?.oneOf;
+  assert.ok(
+    Array.isArray(itemBranches) && itemBranches.length === 2,
+    `compare_yields exported JSON Schema must expose 2 mutually exclusive item branches, got: ${JSON.stringify(compareTool?.inputSchema?.properties?.items)}`
+  );
+  const branchReqs = itemBranches.map((b) => (b.required ?? []).join(',')).sort();
+  assert.deepEqual(branchReqs, ['device_slug', 'yield_kt']);
 
   // 2. Call all 4 tools
   const r1 = await client.callTool({

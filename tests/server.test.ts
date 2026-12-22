@@ -35,7 +35,7 @@ describe('MCP tool outputs, deep-link hygiene, and nonlinear scaling', () => {
     );
   });
 
-  it('demonstrates cube-root blast scaling in compare_yields (Tsar Bomba vs Little Boy)', () => {
+  it('demonstrates cube-root blast scaling in compare_yields in both forward and reverse order', () => {
     const res = runCompareYields({
       items: [{ device_slug: 'little-boy' }, { device_slug: 'tsar-bomba' }],
       burst_mode: 'airburst',
@@ -48,6 +48,29 @@ describe('MCP tool outputs, deep-link hygiene, and nonlinear scaling', () => {
         tsar.ratiosVsBaseline.r5BlastRadiusRatio < 20,
       `Expected ~15x cube-root scaling, got ${tsar.ratiosVsBaseline.r5BlastRadiusRatio}`
     );
+
+    const rev = runCompareYields({
+      items: [{ device_slug: 'tsar-bomba' }, { device_slug: 'little-boy' }],
+      burst_mode: 'airburst',
+      unit: 'metric',
+    });
+    const lb = rev.structuredContent.items[1];
+    assert.equal(lb.ratiosVsBaseline.yieldRatio, 0.0003);
+    assert.ok(lb.ratiosVsBaseline.r5BlastRadiusRatio > 0);
+    assert.ok(!rev.content[0].text.includes('yield = 0x'));
+  });
+
+  it('preserves non-zero formatting and areaSqKm at minimum yield 0.001 kt', () => {
+    const min = runCalculateBlastEffects({
+      yield_kt: 0.001,
+      burst_mode: 'airburst',
+      unit: 'both',
+    });
+    assert.equal(min.structuredContent.input.yieldFormatted, '0.001 kt');
+    assert.ok(min.structuredContent.energyEquivalents.hiroshimaRatio > 0);
+    assert.ok((min.structuredContent.effects.fireballRadius.areaSqKm ?? 0) > 0);
+    assert.ok(!min.content[0].text.includes('0.00 kt'));
+    assert.ok(!min.content[0].text.includes('0x Little Boy'));
   });
 
   it('lists all 12 devices when query is omitted and resolves single device', () => {

@@ -43,15 +43,20 @@ export function findHistoricalDevice(
   );
   if (exact) return exact;
 
-  return (
-    catalog.devices.find(
-      (d) =>
-        d.slug.includes(slugified) ||
-        d.name.toLowerCase().includes(raw) ||
-        d.nameZh.toLowerCase().includes(raw) ||
-        d.note.toLowerCase().includes(raw) ||
-        d.noteZh.toLowerCase().includes(raw)
-    ) ?? null
+  const matches = catalog.devices.filter(
+    (d) =>
+      d.slug.includes(slugified) ||
+      d.name.toLowerCase().includes(raw) ||
+      d.nameZh.toLowerCase().includes(raw) ||
+      d.note.toLowerCase().includes(raw) ||
+      d.noteZh.toLowerCase().includes(raw)
+  );
+  if (matches.length === 0) return null;
+  if (matches.length === 1) return matches[0];
+
+  const candidates = matches.map((m) => `${m.slug} (${m.name})`).join(', ');
+  throw new Error(
+    `Ambiguous historical device "${query}". Matching devices: ${candidates}. Please specify an exact slug.`
   );
 }
 

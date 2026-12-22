@@ -29,10 +29,17 @@ describe('reference catalog integrity & historical accuracy', () => {
     assert.equal(nagasaki?.category, 'historical_sites');
   });
 
-  it('supports exact and fuzzy historical device lookup', () => {
+  it('supports exact and unique fuzzy lookup while rejecting ambiguous queries like "W76"', () => {
     assert.equal(findHistoricalDevice(catalog, 'little-boy')?.yieldKt, 15);
+    assert.equal(findHistoricalDevice(catalog, 'w76-1')?.yieldKt, 90);
+    assert.equal(findHistoricalDevice(catalog, 'w76-2')?.yieldKt, 8);
     assert.equal(findHistoricalDevice(catalog, 'Tsar Bomba')?.slug, 'tsar-bomba');
     assert.equal(findHistoricalDevice(catalog, '沙皇')?.slug, 'tsar-bomba');
     assert.equal(findHistoricalDevice(catalog, 'nonexistent-device'), null);
+
+    assert.throws(
+      () => findHistoricalDevice(catalog, 'W76'),
+      /Ambiguous historical device "W76".*w76-2.*w76-1/i
+    );
   });
 });

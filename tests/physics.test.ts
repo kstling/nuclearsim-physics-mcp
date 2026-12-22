@@ -1,115 +1,90 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
 import { describe, it } from 'node:test';
-import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import {
+  buildFormattedMetric,
   computeYieldEquivalents,
+  formatYield,
   loadPreparedPhysicsTable,
   lookupPhysics,
   matchDeviceByYield,
 } from '../src/model/physics.js';
 import { loadReferenceCatalog } from '../src/model/catalog.js';
-import type { BurstMode, PhysicsTable } from '../src/model/types.js';
+import type { BurstMode } from '../src/model/types.js';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const SITE_PHYSICS_MOD = resolve(
-  __dirname,
-  '../../tanstank/src/modules/nuke/model/physics.ts'
-);
-const RAW_TABLE_PATH = resolve(__dirname, '../data/physics.json');
-
-describe('physics parity with tanstank/src/modules/nuke/model/physics.ts', async () => {
-  const siteMod = await import(pathToFileURL(SITE_PHYSICS_MOD).href);
-  const rawTable = JSON.parse(readFileSync(RAW_TABLE_PATH, 'utf8')) as PhysicsTable;
+describe('standalone offline Glasstone & Dolan physics engine', () => {
   const prepared = loadPreparedPhysicsTable();
   const catalog = loadReferenceCatalog();
 
-  function assertRowEqual(
-    actual: ReturnType<typeof lookupPhysics>['row'],
-    expected: ReturnType<typeof lookupPhysics>['row'],
-    label: string
-  ) {
-    assert.equal(actual.mode, expected.mode, `${label}: mode`);
-    assert.equal(actual.yield, expected.yield, `${label}: yield`);
-    for (const key of [
-      'hob',
-      'fireball',
-      'r5',
-      'r1',
-      'thermal',
-      'cloudTop',
-    ] as const) {
-      assert.ok(
-        Math.abs(actual[key] - expected[key]) < 1e-9,
-        `${label}: ${key} mismatch (${actual[key]} vs ${expected[key]})`
-      );
-    }
-    if (expected.r20 === null) {
-      assert.equal(actual.r20, null, `${label}: expected r20=null`);
-    } else {
-      assert.ok(actual.r20 !== null, `${label}: expected non-null r20`);
-      assert.ok(
-        Math.abs(actual.r20 - expected.r20) < 1e-9,
-        `${label}: r20 mismatch (${actual.r20} vs ${expected.r20})`
-      );
-    }
-  }
-
-  it('matches main site physics across all 12 historical devices in both modes', () => {
-    for (const device of catalog.devices) {
-      for (const mode of ['airburst', 'surface'] as BurstMode[]) {
-        const ours = lookupPhysics(prepared, mode, device.yieldKt);
-        const site = siteMod.lookup(rawTable, mode, device.yieldKt);
-        assertRowEqual(ours.row, site, `${device.slug} (${mode})`);
-        assert.equal(ours.extrapolated, false);
+  it('returns exact table rows at sampled points across all 240 rows per mode', () => {
+    for (const mode of ['airburst', 'surface'] as BurstMode[]) {
+      const series = mode === 'surface' ? prepared.surface : prepared.airburst;
+      assert.equal(series.length, 240);
+      for (const sample of [series[0], series[60], series[120], series[239]]) {
+        const res = lookupPhysics(prepared, mode, sample.yield);
+        assert.equal(res.extrapolated, false);
+        assert.ok(Math.abs(res.row.r5 - sample.r5) < 1e-6);
+        assert.ok(Math.abs(res.row.r1 - sample.r1) < 1e-6);
+        assert.ok(Math.abs(res.row.thermal - sample.thermal) < 1e-6);
+        assert.equal(res.row.r20, sample.r20);
       }
     }
   });
 
-  it('matches main site physics across all 9 airburst r20 null/non-null transitions and isolated point 1.4737 kt', () => {
+  it('reproduces calibrated reference radii for flagship historical devices', () => {
+    const lbAir = lookupPhysics(prepared, 'airburst', 15).row;
+    assert.ok(lbAir.r5 > 1600 && lbAir.r5 < 1700, `Little Boy 5 psi=${lbAir.r5}`);
+    assert.equal(lbAir.r20, null);
+
+    const b83Air = lookupPhysics(prepared, 'airburst', 1200).row;
+    assert.ok(b83Air.r5 > 7000 && b83Air.r5 < 7200, `B83 5 psi=${b83Air.r5}`);
+
+    const tsarAir = lookupPhysics(prepared, 'airburst', 50_000).row;
+    assert.ok(tsarAir.r5 > 20_000 && tsarAir.r5 < 26_000, `Tsar 5 psi=${tsarAir.r5}`);
+    assert.ok(tsarAir.r20 !== null && tsarAir.r20 > 5000);
+  });
+
+  it('handles all 9 airburst r20 null/non-null transitions and isolated 1.4737 kt point consistently', () => {
     const air = prepared.airburst;
-    const transitionMidpoints: number[] = [];
+    let transitions = 0;
     for (let i = 1; i < air.length; i++) {
       if ((air[i].r20 === null) !== (air[i - 1].r20 === null)) {
-        transitionMidpoints.push(Math.sqrt(air[i - 1].yield * air[i].yield));
+        transitions++;
+        const mid = Math.sqrt(air[i - 1].yield * air[i].yield);
+        const res = lookupPhysics(prepared, 'airburst', mid);
+        const nonNullEndpoint = air[i - 1].r20 ?? air[i].r20;
+        assert.equal(
+          res.row.r20,
+          nonNullEndpoint,
+          `Transition midpoint ${mid} kt should match single-endpoint fallback`
+        );
       }
     }
-    assert.equal(transitionMidpoints.length, 9, 'Expected 9 airburst r20 null transitions');
+    assert.equal(transitions, 9);
 
-    const probeYields = [
-      ...transitionMidpoints,
-      1.395,
-      1.4737,
-      1.5569,
-      20000,
-      21942.902,
-      25000,
-    ];
-    for (const y of probeYields) {
-      const ours = lookupPhysics(prepared, 'airburst', y);
-      const site = siteMod.lookup(rawTable, 'airburst', y);
-      assertRowEqual(ours.row, site, `airburst transition ${y} kt`);
-    }
+    const isolated = lookupPhysics(prepared, 'airburst', 1.4737).row;
+    assert.ok(isolated.r20 !== null && isolated.r20 > 100);
   });
 
-  it('matches main site power-law extrapolation and clamping boundaries', () => {
-    for (const y of [0.0005, 0.01, 0.05, 100_000, 600_000]) {
-      for (const mode of ['airburst', 'surface'] as BurstMode[]) {
-        const ours = lookupPhysics(prepared, mode, y);
-        const site = siteMod.lookup(rawTable, mode, y);
-        assertRowEqual(ours.row, site, `extrapolated ${y} kt (${mode})`);
-        assert.equal(ours.extrapolated, true);
-      }
-    }
+  it('preserves non-zero precision for minimum legal yield 0.001 kt and small areas', () => {
+    assert.equal(formatYield(0.001), '0.001 kt');
+    assert.equal(formatYield(0.1), '0.1 kt');
+
+    const eq = computeYieldEquivalents(0.001);
+    assert.equal(eq.yieldKt, 0.001);
+    assert.ok(eq.hiroshimaRatio > 0, `Expected non-zero hiroshimaRatio, got ${eq.hiroshimaRatio}`);
+    assert.ok(eq.energyTj > 0);
+
+    const minRow = lookupPhysics(prepared, 'airburst', 0.001);
+    assert.equal(minRow.extrapolated, true);
+    const fireball = buildFormattedMetric(minRow.row.fireball, 'both', true);
+    assert.ok(
+      fireball.areaSqKm !== null && fireball.areaSqKm !== undefined && fireball.areaSqKm > 0,
+      `Expected non-zero areaSqKm at 0.001 kt, got ${fireball.areaSqKm}`
+    );
   });
 
-  it('computes yield equivalents and matches preset devices accurately', () => {
-    const eq = computeYieldEquivalents(15);
-    assert.equal(eq.hiroshimaRatio, 1);
-    assert.equal(eq.tonsTnt, 15000);
-
+  it('matches exact and nearest preset historical devices', () => {
     const exact = matchDeviceByYield(catalog.devices, 1200);
     assert.equal(exact.exact?.slug, 'b83');
 

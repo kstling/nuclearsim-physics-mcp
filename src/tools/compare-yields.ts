@@ -10,7 +10,7 @@ import {
   matchDeviceByYield,
   MAX_SUPPORTED_YIELD_KT,
   MIN_SUPPORTED_YIELD_KT,
-  roundTo,
+  roundSmart,
 } from '../model/physics.js';
 import { findHistoricalDevice, loadReferenceCatalog } from '../model/catalog.js';
 import {
@@ -22,26 +22,44 @@ import {
 } from '../model/links.js';
 import type { BurstMode } from '../model/types.js';
 
-const compareItemSchema = z
+const yieldCompareItemSchema = z
   .object({
     yield_kt: z
       .number()
       .finite()
       .min(MIN_SUPPORTED_YIELD_KT)
       .max(MAX_SUPPORTED_YIELD_KT)
+      .describe('Custom yield in kilotons.'),
+    label: z
+      .string()
+      .min(1)
+      .max(80)
       .optional()
-      .describe('Custom yield in kilotons (provide either yield_kt or device_slug).'),
+      .describe('Optional display label.'),
+  })
+  .strict();
+
+const deviceCompareItemSchema = z
+  .object({
     device_slug: z
       .string()
       .min(1)
+      .describe(
+        'Historical device slug or name (e.g., "little-boy", "b83", "tsar-bomba").'
+      ),
+    label: z
+      .string()
+      .min(1)
+      .max(80)
       .optional()
-      .describe('Historical device slug or name (e.g., "little-boy", "b83", "tsar-bomba").'),
-    label: z.string().min(1).max(80).optional().describe('Optional display label.'),
+      .describe('Optional display label.'),
   })
-  .refine(
-    (v) => (v.yield_kt !== undefined) !== (v.device_slug !== undefined),
-    'Provide exactly one of yield_kt or device_slug for each comparison item.'
-  );
+  .strict();
+
+const compareItemSchema = z.union([
+  yieldCompareItemSchema,
+  deviceCompareItemSchema,
+]);
 
 export const compareYieldsInputSchema = z.object({
   items: z
@@ -68,7 +86,7 @@ export function runCompareYields(input: CompareYieldsInput) {
   const unit = input.unit ?? 'metric';
 
   const resolved = input.items.map((item) => {
-    if (item.device_slug) {
+    if ('device_slug' in item) {
       const device = findHistoricalDevice(catalog, item.device_slug);
       if (!device) {
         const available = catalog.devices.map((d) => d.slug).join(', ');
@@ -85,7 +103,7 @@ export function runCompareYields(input: CompareYieldsInput) {
       };
     }
 
-    const yieldKt = item.yield_kt!;
+    const yieldKt = item.yield_kt;
     const lookup = lookupPhysics(table, mode, yieldKt);
     const { exact } = matchDeviceByYield(catalog.devices, lookup.row.yield);
     return {
@@ -119,11 +137,11 @@ export function runCompareYields(input: CompareYieldsInput) {
         stabilizedCloudTopAltitude: buildFormattedMetric(row.cloudTop, unit, false),
       },
       ratiosVsBaseline: {
-        yieldRatio: roundTo(row.yield / baseline.yield, 3),
-        r5BlastRadiusRatio: roundTo(row.r5 / baseline.r5, 3),
-        r5AreaRatio: roundTo(area5 / baselineArea5, 3),
-        thermalRadiusRatio: roundTo(row.thermal / baseline.thermal, 3),
-        fireballRadiusRatio: roundTo(row.fireball / baseline.fireball, 3),
+        yieldRatio: roundSmart(row.yield / baseline.yield, 3, 4),
+        r5BlastRadiusRatio: roundSmart(row.r5 / baseline.r5, 3, 4),
+        r5AreaRatio: roundSmart(area5 / baselineArea5, 3, 4),
+        thermalRadiusRatio: roundSmart(row.thermal / baseline.thermal, 3, 4),
+        fireballRadiusRatio: roundSmart(row.fireball / baseline.fireball, 3, 4),
       },
       referencePage: entry.referencePage,
     };

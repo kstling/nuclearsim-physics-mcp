@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.kstling/nuclearsim-physics-mcp",
   "title": "NuclearSimulator Physics MCP",
-  "description": "Offline Glasstone & Dolan (1977) nuclear effects physics scaling tools for educational, historical, and scientific reference.",
+  "description": "Offline Glasstone & Dolan (1977) nuclear effects physics scaling MCP for educational reference.",
   "websiteUrl": "https://nuclearsimulator.com/mcp",
   "repository": {
     "url": "https://github.com/kstling/nuclearsim-physics-mcp",

@@ -3,6 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/nuclearsim-physics-mcp?style=flat-square)](https://www.npmjs.com/package/nuclearsim-physics-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 [![Live 3D Globe](https://img.shields.io/badge/3D%20Globe-nuclearsimulator.com-f59e0b?style=flat-square)](https://nuclearsimulator.com/)
+[![Glama MCP Server](https://glama.ai/mcp/servers/kstling/nuclearsim-physics-mcp/badge)](https://glama.ai/mcp/servers/kstling/nuclearsim-physics-mcp)
 
 A local, deterministic **Model Context Protocol (MCP)** server for **Glasstone & Dolan (1977)** nuclear explosion physics scaling laws, historical yield lookup, and nonlinear yield comparisons — built for Claude Desktop, Claude Code, Cursor, Cline, and any MCP-compatible client.
 

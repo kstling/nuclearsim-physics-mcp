@@ -1,0 +1,75 @@
+{
+  "name": "nuclearsim-physics-mcp",
+  "version": "1.0.0",
+  "mcpName": "io.github.kstling/nuclearsim-physics-mcp",
+  "description": "Offline Glasstone & Dolan (1977) nuclear effects physics scaling MCP server for Claude, Cursor, and MCP clients.",
+  "type": "module",
+  "bin": {
+    "nuclearsim-physics-mcp": "./dist/stdio.js"
+  },
+  "main": "./dist/server.js",
+  "types": "./dist/server.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    }
+  },
+  "files": [
+    "dist",
+    "data",
+    "skills",
+    "server.json",
+    "glama.json",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "sync:data": "tsx scripts/sync-data.mjs",
+    "build": "rm -rf dist && tsc && chmod +x dist/stdio.js",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "smoke": "node scripts/smoke-stdio.mjs",
+    "verify:meta": "node scripts/verify-publish-meta.mjs",
+    "verify": "npm run build && npm test && npm run smoke && npm run verify:meta",
+    "prepublishOnly": "npm run verify"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "physics",
+    "glasstone-dolan",
+    "blast-radius",
+    "nuclear-effects",
+    "scientific-computing",
+    "scaling-laws",
+    "nuclearsimulator"
+  ],
+  "author": {
+    "name": "NuclearSimulator",
+    "url": "https://nuclearsimulator.com"
+  },
+  "homepage": "https://nuclearsimulator.com/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kstling/nuclearsim-physics-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kstling/nuclearsim-physics-mcp/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@types/node": "^22.20.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

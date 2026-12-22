@@ -1,0 +1,475 @@
+{
+  "source": "https://nuclearsimulator.com",
+  "devices": [
+    {
+      "slug": "little-boy",
+      "name": "Little Boy",
+      "nameZh": "小男孩（Little Boy）",
+      "yieldKt": 15,
+      "note": "Hiroshima, 1945",
+      "noteZh": "广岛，1945",
+      "defaultMode": "airburst"
+    },
+    {
+      "slug": "fat-man",
+      "name": "Fat Man",
+      "nameZh": "胖子（Fat Man）",
+      "yieldKt": 21,
+      "note": "Nagasaki, 1945",
+      "noteZh": "长崎，1945",
+      "defaultMode": "airburst"
+    },
+    {
+      "slug": "w76-2",
+      "name": "W76-2",
+      "nameZh": "W76-2 低当量弹头",
+      "yieldKt": 8,
+      "note": "low-yield Trident warhead",
+      "noteZh": "低当量三叉戟潜射弹头",
+      "defaultMode": "airburst"
+    },
+    {
+      "slug": "w76-1",
+      "name": "W76-1",
+      "nameZh": "W76-1 潜射核弹头",
+      "yieldKt": 90,
+      "note": "workhorse Trident warhead",
+      "noteZh": "三叉戟主力潜射弹头",
+      "defaultMode": "airburst"
+    },
+    {
+      "slug": "w87",
+      "name": "W87",
+      "nameZh": "W87 洲际导弹弹头",
+      "yieldKt": 300,
+      "note": "Minuteman III warhead",
+      "noteZh": "民兵 III 洲际导弹弹头",
+      "defaultMode": "airburst"
+    },
+    {
+      "slug": "w88",
+      "name": "W88",
+      "nameZh": "W88 潜射核弹头",
+      "yieldKt": 455,
+      "note": "most powerful US SLBM warhead",
+      "noteZh": "美军现役最强潜射弹头",
+      "defaultMode": "airburst"
+    },
+    {
+      "slug": "b83",
+      "name": "B83",
+      "nameZh": "B83 战略核炸弹",
+      "yieldKt": 1200,
+      "note": "largest US bomb in service",
+      "noteZh": "美军现役最大当量核航弹",
+      "defaultMode": "airburst"
+    },
+    {
+      "slug": "b53",
+      "name": "B53",
+      "nameZh": "B53 冷战重型核弹",
+      "yieldKt": 9000,
+      "note": "Cold War bunker buster",
+      "noteZh": "冷战时期重型钻地/高当量核弹",
+      "defaultMode": "airburst"
+    },
+    {
+      "slug": "ivy-mike",
+      "name": "Ivy Mike",
+      "nameZh": "常春藤麦克（Ivy Mike）",
+      "yieldKt": 10400,
+      "note": "first hydrogen bomb, 1952",
+      "noteZh": "首颗氢弹，1952",
+      "defaultMode": "surface"
+    },
+    {
+      "slug": "castle-bravo",
+      "name": "Castle Bravo",
+      "nameZh": "城堡行动·布拉沃（Castle Bravo）",
+      "yieldKt": 15000,
+      "note": "largest US test, 1954",
+      "noteZh": "美国最大核试验，1954",
+      "defaultMode": "surface"
+    },
+    {
+      "slug": "b41",
+      "name": "B41",
+      "nameZh": "B41 热核炸弹",
+      "yieldKt": 25000,
+      "note": "most powerful US bomb",
+      "noteZh": "美国部署过的最大当量核弹",
+      "defaultMode": "airburst"
+    },
+    {
+      "slug": "tsar-bomba",
+      "name": "Tsar Bomba",
+      "nameZh": "沙皇炸弹（Tsar Bomba）",
+      "yieldKt": 50000,
+      "note": "largest device ever tested, 1961",
+      "noteZh": "人类史上最大当量核试验，1961",
+      "defaultMode": "airburst"
+    }
+  ],
+  "locations": [
+    {
+      "slug": "new-york",
+      "name": "New York",
+      "nameZh": "纽约",
+      "lat": 40.7128,
+      "lng": -74.006,
+      "category": "cities",
+      "note": "United States",
+      "noteZh": "美国"
+    },
+    {
+      "slug": "tokyo",
+      "name": "Tokyo",
+      "nameZh": "东京",
+      "lat": 35.6762,
+      "lng": 139.6503,
+      "category": "cities",
+      "note": "Japan",
+      "noteZh": "日本"
+    },
+    {
+      "slug": "mumbai",
+      "name": "Mumbai",
+      "nameZh": "孟买",
+      "lat": 19.076,
+      "lng": 72.8777,
+      "category": "cities",
+      "note": "India",
+      "noteZh": "印度"
+    },
+    {
+      "slug": "delhi",
+      "name": "Delhi",
+      "nameZh": "德里",
+      "lat": 28.6139,
+      "lng": 77.209,
+      "category": "cities",
+      "note": "India",
+      "noteZh": "印度"
+    },
+    {
+      "slug": "seoul",
+      "name": "Seoul",
+      "nameZh": "首尔",
+      "lat": 37.5665,
+      "lng": 126.978,
+      "category": "cities",
+      "note": "South Korea",
+      "noteZh": "韩国"
+    },
+    {
+      "slug": "mexico-city",
+      "name": "Mexico City",
+      "nameZh": "墨西哥城",
+      "lat": 19.4326,
+      "lng": -99.1332,
+      "category": "cities",
+      "note": "Mexico",
+      "noteZh": "墨西哥"
+    },
+    {
+      "slug": "shanghai",
+      "name": "Shanghai",
+      "nameZh": "上海",
+      "lat": 31.2304,
+      "lng": 121.4737,
+      "category": "cities",
+      "note": "China",
+      "noteZh": "中国"
+    },
+    {
+      "slug": "dhaka",
+      "name": "Dhaka",
+      "nameZh": "达卡",
+      "lat": 23.8103,
+      "lng": 90.4125,
+      "category": "cities",
+      "note": "Bangladesh",
+      "noteZh": "孟加拉国"
+    },
+    {
+      "slug": "london",
+      "name": "London",
+      "nameZh": "伦敦",
+      "lat": 51.5074,
+      "lng": -0.1278,
+      "category": "cities",
+      "note": "United Kingdom",
+      "noteZh": "英国"
+    },
+    {
+      "slug": "paris",
+      "name": "Paris",
+      "nameZh": "巴黎",
+      "lat": 48.8566,
+      "lng": 2.3522,
+      "category": "cities",
+      "note": "France",
+      "noteZh": "法国"
+    },
+    {
+      "slug": "hong-kong",
+      "name": "Hong Kong",
+      "nameZh": "香港",
+      "lat": 22.3193,
+      "lng": 114.1694,
+      "category": "cities",
+      "note": "China",
+      "noteZh": "中国"
+    },
+    {
+      "slug": "singapore",
+      "name": "Singapore",
+      "nameZh": "新加坡",
+      "lat": 1.3521,
+      "lng": 103.8198,
+      "category": "cities",
+      "note": "Singapore",
+      "noteZh": "新加坡"
+    },
+    {
+      "slug": "cairo",
+      "name": "Cairo",
+      "nameZh": "开罗",
+      "lat": 30.0444,
+      "lng": 31.2357,
+      "category": "cities",
+      "note": "Egypt",
+      "noteZh": "埃及"
+    },
+    {
+      "slug": "istanbul",
+      "name": "Istanbul",
+      "nameZh": "伊斯坦布尔",
+      "lat": 41.0082,
+      "lng": 28.9784,
+      "category": "cities",
+      "note": "Turkey",
+      "noteZh": "土耳其"
+    },
+    {
+      "slug": "sao-paulo",
+      "name": "Sao Paulo",
+      "nameZh": "圣保罗",
+      "lat": -23.5505,
+      "lng": -46.6333,
+      "category": "cities",
+      "note": "Brazil",
+      "noteZh": "巴西"
+    },
+    {
+      "slug": "manila",
+      "name": "Manila",
+      "nameZh": "马尼拉",
+      "lat": 14.5995,
+      "lng": 120.9842,
+      "category": "cities",
+      "note": "Philippines",
+      "noteZh": "菲律宾"
+    },
+    {
+      "slug": "lagos",
+      "name": "Lagos",
+      "nameZh": "拉各斯",
+      "lat": 6.5244,
+      "lng": 3.3792,
+      "category": "cities",
+      "note": "Nigeria",
+      "noteZh": "尼日利亚"
+    },
+    {
+      "slug": "los-angeles",
+      "name": "Los Angeles",
+      "nameZh": "洛杉矶",
+      "lat": 34.0522,
+      "lng": -118.2437,
+      "category": "cities",
+      "note": "United States",
+      "noteZh": "美国"
+    },
+    {
+      "slug": "beijing",
+      "name": "Beijing",
+      "nameZh": "北京",
+      "lat": 39.9042,
+      "lng": 116.4074,
+      "category": "cities",
+      "note": "China",
+      "noteZh": "中国"
+    },
+    {
+      "slug": "karachi",
+      "name": "Karachi",
+      "nameZh": "卡拉奇",
+      "lat": 24.8607,
+      "lng": 67.0011,
+      "category": "cities",
+      "note": "Pakistan",
+      "noteZh": "巴基斯坦"
+    },
+    {
+      "slug": "buenos-aires",
+      "name": "Buenos Aires",
+      "nameZh": "布宜诺斯艾利斯",
+      "lat": -34.6037,
+      "lng": -58.3816,
+      "category": "cities",
+      "note": "Argentina",
+      "noteZh": "阿根廷"
+    },
+    {
+      "slug": "jakarta",
+      "name": "Jakarta",
+      "nameZh": "雅加达",
+      "lat": -6.2088,
+      "lng": 106.8456,
+      "category": "cities",
+      "note": "Indonesia",
+      "noteZh": "印度尼西亚"
+    },
+    {
+      "slug": "bangkok",
+      "name": "Bangkok",
+      "nameZh": "曼谷",
+      "lat": 13.7563,
+      "lng": 100.5018,
+      "category": "cities",
+      "note": "Thailand",
+      "noteZh": "泰国"
+    },
+    {
+      "slug": "tehran",
+      "name": "Tehran",
+      "nameZh": "德黑兰",
+      "lat": 35.6892,
+      "lng": 51.389,
+      "category": "cities",
+      "note": "Iran",
+      "noteZh": "伊朗"
+    },
+    {
+      "slug": "moscow",
+      "name": "Moscow",
+      "nameZh": "莫斯科",
+      "lat": 55.7558,
+      "lng": 37.6173,
+      "category": "cities",
+      "note": "Russia",
+      "noteZh": "俄罗斯"
+    },
+    {
+      "slug": "trinity",
+      "name": "Trinity Site",
+      "nameZh": "三位一体试验场",
+      "lat": 33.6773,
+      "lng": -106.4754,
+      "category": "historical_sites",
+      "note": "New Mexico, 1945",
+      "noteZh": "美国新墨西哥州，1945"
+    },
+    {
+      "slug": "hiroshima",
+      "name": "Hiroshima",
+      "nameZh": "广岛",
+      "lat": 34.3853,
+      "lng": 132.4553,
+      "category": "historical_sites",
+      "note": "Japan, 1945",
+      "noteZh": "日本，1945"
+    },
+    {
+      "slug": "nagasaki",
+      "name": "Nagasaki",
+      "nameZh": "长崎",
+      "lat": 32.7735,
+      "lng": 129.8631,
+      "category": "historical_sites",
+      "note": "Japan, 1945",
+      "noteZh": "日本，1945"
+    },
+    {
+      "slug": "semipalatinsk",
+      "name": "Semipalatinsk",
+      "nameZh": "塞米巴拉金斯克试验场",
+      "lat": 50.4333,
+      "lng": 80.4667,
+      "category": "historical_sites",
+      "note": "Kazakhstan, USSR",
+      "noteZh": "哈萨克斯坦（苏联时期）"
+    },
+    {
+      "slug": "enewetak",
+      "name": "Enewetak Atoll",
+      "nameZh": "埃内韦塔克环礁",
+      "lat": 11.5,
+      "lng": 162.3333,
+      "category": "historical_sites",
+      "note": "Marshall Islands",
+      "noteZh": "马绍尔群岛"
+    },
+    {
+      "slug": "bikini",
+      "name": "Bikini Atoll",
+      "nameZh": "比基尼环礁",
+      "lat": 11.6,
+      "lng": 165.4,
+      "category": "historical_sites",
+      "note": "Marshall Islands",
+      "noteZh": "马绍尔群岛"
+    },
+    {
+      "slug": "nevada-test-site",
+      "name": "Nevada Test Site",
+      "nameZh": "内华达试验场",
+      "lat": 37.1167,
+      "lng": -116.05,
+      "category": "historical_sites",
+      "note": "Nevada, USA",
+      "noteZh": "美国内华达州"
+    },
+    {
+      "slug": "novaya-zemlya",
+      "name": "Novaya Zemlya",
+      "nameZh": "新地岛",
+      "lat": 73.4,
+      "lng": 54.8,
+      "category": "historical_sites",
+      "note": "Russia",
+      "noteZh": "俄罗斯"
+    },
+    {
+      "slug": "lop-nur",
+      "name": "Lop Nur",
+      "nameZh": "罗布泊试验基地",
+      "lat": 41.5,
+      "lng": 88.3,
+      "category": "historical_sites",
+      "note": "China",
+      "noteZh": "中国"
+    },
+    {
+      "slug": "moruroa",
+      "name": "Moruroa",
+      "nameZh": "穆鲁罗瓦环礁",
+      "lat": -21.8333,
+      "lng": -138.9167,
+      "category": "historical_sites",
+      "note": "French Polynesia",
+      "noteZh": "法属波利尼西亚"
+    },
+    {
+      "slug": "pokhran",
+      "name": "Pokhran",
+      "nameZh": "博克兰试验场",
+      "lat": 27.0833,
+      "lng": 71.75,
+      "category": "historical_sites",
+      "note": "India",
+      "noteZh": "印度"
+    }
+  ]
+}

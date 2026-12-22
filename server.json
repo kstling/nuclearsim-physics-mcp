@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.kstling/nuclearsim-physics-mcp",
+  "title": "NuclearSimulator Physics MCP",
+  "description": "Offline Glasstone & Dolan (1977) nuclear effects physics scaling tools for educational, historical, and scientific reference.",
+  "websiteUrl": "https://nuclearsimulator.com/mcp",
+  "repository": {
+    "url": "https://github.com/kstling/nuclearsim-physics-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "nuclearsim-physics-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
